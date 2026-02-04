@@ -9,7 +9,7 @@ function App() {
   function submitHandler(e) {
     e.preventDefault()
 
-    axios.post("http://localhost:3000/api/notes", {
+    axios.post("https://note-task-7014.onrender.com/api/notes", {
       title: title,
       description: description
     }).then(() => {
@@ -20,10 +20,10 @@ function App() {
   }
 
 
-  const [notes, setNotes] = useState([{}])
+  const [notes, setNotes] = useState([])
 
   function getNotes() {
-    axios.get("http://localhost:3000/api/notes")
+    axios.get("https://note-task-7014.onrender.com/api/notes")
       .then(res => {
         setNotes(res.data.notes)
 
@@ -31,11 +31,13 @@ function App() {
   }
 
   useEffect(() => {
-    getNotes()
+    if(notes){
+      getNotes()
+    }
   }, [])
 
   function deleteHandler(noteid) {
-    axios.delete(`http://localhost:3000/api/notes/${noteid}`).then(() => {
+    axios.delete(`https://note-task-7014.onrender.com/api/notes/${noteid}`).then(() => {
       getNotes()
     }).catch(err => {
       console.error("Delete failed:", err)
@@ -48,14 +50,19 @@ function App() {
 
 
       <div className="input">
+
         <form onSubmit={submitHandler}>
-          <input type="text" value={title} onChange={(e) => {
+
+          <input type="text" required value={title} onChange={(e) => {
             settitle(e.target.value)
           }} placeholder='Title' />
-          <input type="text" value={description} onChange={(e) => {
+          
+          <input type="text" required value={description} onChange={(e) => {
             setDescription(e.target.value)
           }} placeholder='Description' />
+          
           <button>Make note</button>
+
         </form>
       </div>
 
@@ -69,7 +76,7 @@ function App() {
                 <p>{e.description}</p>
                 <button onClick={()=>{
                   deleteHandler(e._id)
-                }}>delete</button>
+                }}>Delete</button>
               </div>
             )
           })

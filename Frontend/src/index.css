@@ -40,4 +40,14 @@ body{
 
 .note button{
   margin-top: 1rem;
+  border-radius: 0.5rem;
+  padding: 0.4rem;
+  background-color: red;
+  border: none;
+  color: white;
+  transition: 0.2s ease all;
+}
+
+.note button:active{
+  scale: 0.9;
 }
